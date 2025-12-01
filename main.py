@@ -1,12 +1,7 @@
-from fastapi import FastAPI
-from controller import items, users, admins
+import uvicorn
 
-app = FastAPI()
+def main():
+    uvicorn.run(app="app:app", host="0.0.0.0", port=8765, reload=True)
 
-app.include_router(items.router)
-app.include_router(users.router)
-app.include_router(admins.router)
-
-@app.get("/")
-def read_root():
-    return {"Hello": "World"}
+if __name__ == "__main__":
+    main()
